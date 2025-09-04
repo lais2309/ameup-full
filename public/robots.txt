@@ -1,0 +1,29 @@
+User-agent: *
+Allow: /
+
+# Páginas importantes para indexação
+Allow: /fornecedores
+Allow: /como-funciona
+Allow: /cadastro-fornecedor
+Allow: /sobre-nos
+Allow: /problema-solucao
+Allow: /juntos-somos-melhores
+Allow: /infos-festa
+Allow: /resultados-busca
+
+# Bloquear páginas privadas/sensíveis
+Disallow: /login
+Disallow: /esqueci-senha
+Disallow: /redefinir-senha
+Disallow: /nova-senha
+Disallow: /perfil
+Disallow: /meus-eventos
+Disallow: /evento-detalhe
+Disallow: /checkout/
+Disallow: /checkout-changes/
+Disallow: /fornecedor/
+Disallow: /admin
+Disallow: /test-payment
+
+# Sitemap
+Sitemap: https://ameup-festa-feliz.vercel.app/sitemap.xml
