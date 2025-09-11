@@ -583,6 +583,7 @@ export type Database = {
           environment: string | null
           id: string
           is_active: boolean | null
+          payment_token: string | null
           service_url: string | null
           token: string | null
           updated_at: string | null
@@ -592,6 +593,7 @@ export type Database = {
           environment?: string | null
           id?: string
           is_active?: boolean | null
+          payment_token?: string | null
           service_url?: string | null
           token?: string | null
           updated_at?: string | null
@@ -601,6 +603,7 @@ export type Database = {
           environment?: string | null
           id?: string
           is_active?: boolean | null
+          payment_token?: string | null
           service_url?: string | null
           token?: string | null
           updated_at?: string | null
@@ -693,6 +696,7 @@ export type Database = {
           address_city: string | null
           address_code: string | null
           address_complement: string | null
+          address_locality: string | null
           address_location: string | null
           address_number: string | null
           address_state: string | null
@@ -707,6 +711,9 @@ export type Database = {
           guest_count: number
           id: string
           is_active: boolean | null
+          item_stock_reserved: boolean | null
+          order_payment: Json | null
+          orders: string | null
           party_details: string | null
           party_name: string | null
           party_time: string | null
@@ -715,6 +722,7 @@ export type Database = {
           payment_method: Database["public"]["Enums"]["payment_method"]
           selected_suppliers: Json | null
           status: Database["public"]["Enums"]["event_status"]
+          stock_reserved: boolean | null
           total_value: number
           type_of_event: string
           updated_at: string | null
@@ -727,6 +735,7 @@ export type Database = {
           address_city?: string | null
           address_code?: string | null
           address_complement?: string | null
+          address_locality?: string | null
           address_location?: string | null
           address_number?: string | null
           address_state?: string | null
@@ -741,6 +750,9 @@ export type Database = {
           guest_count: number
           id?: string
           is_active?: boolean | null
+          item_stock_reserved?: boolean | null
+          order_payment?: Json | null
+          orders?: string | null
           party_details?: string | null
           party_name?: string | null
           party_time?: string | null
@@ -749,6 +761,7 @@ export type Database = {
           payment_method: Database["public"]["Enums"]["payment_method"]
           selected_suppliers?: Json | null
           status?: Database["public"]["Enums"]["event_status"]
+          stock_reserved?: boolean | null
           total_value?: number
           type_of_event: string
           updated_at?: string | null
@@ -761,6 +774,7 @@ export type Database = {
           address_city?: string | null
           address_code?: string | null
           address_complement?: string | null
+          address_locality?: string | null
           address_location?: string | null
           address_number?: string | null
           address_state?: string | null
@@ -775,6 +789,9 @@ export type Database = {
           guest_count?: number
           id?: string
           is_active?: boolean | null
+          item_stock_reserved?: boolean | null
+          order_payment?: Json | null
+          orders?: string | null
           party_details?: string | null
           party_name?: string | null
           party_time?: string | null
@@ -783,6 +800,7 @@ export type Database = {
           payment_method?: Database["public"]["Enums"]["payment_method"]
           selected_suppliers?: Json | null
           status?: Database["public"]["Enums"]["event_status"]
+          stock_reserved?: boolean | null
           total_value?: number
           type_of_event?: string
           updated_at?: string | null
@@ -844,6 +862,39 @@ export type Database = {
           },
         ]
       }
+      password_reset_tokens: {
+        Row: {
+          created_at: string
+          email: string
+          expires_at: string
+          id: string
+          token: string
+          updated_at: string
+          used: boolean
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          expires_at: string
+          id?: string
+          token: string
+          updated_at?: string
+          used?: boolean
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          expires_at?: string
+          id?: string
+          token?: string
+          updated_at?: string
+          used?: boolean
+          user_id?: string
+        }
+        Relationships: []
+      }
       payment_api_errors: {
         Row: {
           code: string | null
@@ -876,7 +927,6 @@ export type Database = {
       }
       profiles: {
         Row: {
-          account_pagbank: string | null
           avatar_url: string | null
           created_at: string | null
           created_by: string | null
@@ -893,7 +943,6 @@ export type Database = {
           version: number | null
         }
         Insert: {
-          account_pagbank?: string | null
           avatar_url?: string | null
           created_at?: string | null
           created_by?: string | null
@@ -910,7 +959,6 @@ export type Database = {
           version?: number | null
         }
         Update: {
-          account_pagbank?: string | null
           avatar_url?: string | null
           created_at?: string | null
           created_by?: string | null
@@ -1012,6 +1060,7 @@ export type Database = {
           name: string
           opening_hours: Json | null
           rejection_reason: string | null
+          service_cep_ranges: Json | null
           service_type: string
           state: string | null
           store_status: Database["public"]["Enums"]["status_loja"] | null
@@ -1048,6 +1097,7 @@ export type Database = {
           name: string
           opening_hours?: Json | null
           rejection_reason?: string | null
+          service_cep_ranges?: Json | null
           service_type: string
           state?: string | null
           store_status?: Database["public"]["Enums"]["status_loja"] | null
@@ -1084,6 +1134,7 @@ export type Database = {
           name?: string
           opening_hours?: Json | null
           rejection_reason?: string | null
+          service_cep_ranges?: Json | null
           service_type?: string
           state?: string | null
           store_status?: Database["public"]["Enums"]["status_loja"] | null
@@ -1116,6 +1167,7 @@ export type Database = {
           price: number | null
           price_additional_hour: string | null
           pricing_type: Database["public"]["Enums"]["pricing_type"] | null
+          service_cep_ranges: Json | null
           special_price: Json | null
           special_pricing: boolean
           supplier_id: string | null
@@ -1144,6 +1196,7 @@ export type Database = {
           price?: number | null
           price_additional_hour?: string | null
           pricing_type?: Database["public"]["Enums"]["pricing_type"] | null
+          service_cep_ranges?: Json | null
           special_price?: Json | null
           special_pricing?: boolean
           supplier_id?: string | null
@@ -1172,6 +1225,7 @@ export type Database = {
           price?: number | null
           price_additional_hour?: string | null
           pricing_type?: Database["public"]["Enums"]["pricing_type"] | null
+          service_cep_ranges?: Json | null
           special_price?: Json | null
           special_pricing?: boolean
           supplier_id?: string | null
@@ -1316,6 +1370,28 @@ export type Database = {
         }
         Returns: boolean
       }
+      cleanup_expired_password_reset_tokens: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      create_or_get_conversation_for_supplier: {
+        Args: { p_client_id: string; p_event_id: string; p_supplier_id: string }
+        Returns: {
+          conversation_id: string
+        }[]
+      }
+      decrement_item_stock_for_event: {
+        Args: { event_uuid: string }
+        Returns: undefined
+      }
+      decrement_item_stock_for_event_by_supplier: {
+        Args: { event_uuid: string; supplier_uuid: string }
+        Returns: undefined
+      }
+      decrement_supplier_availability_for_event: {
+        Args: { event_uuid: string }
+        Returns: undefined
+      }
       decrypt_sensitive_data: {
         Args: { encrypted_data: string }
         Returns: string
@@ -1378,19 +1454,25 @@ export type Database = {
       get_supplier_events_with_metrics: {
         Args: { supplier_name?: string; supplier_uuid: string }
         Returns: {
-          calculated_revenue: number
+          address_city: string
+          address_code: string
+          address_complement: string
+          address_location: string
+          address_number: string
+          address_state: string
           client_full_name: string
-          created_at: string
+          client_id: string
+          client_phone: string
           delivery_supplier: Json
           event_code: string
           event_date: string
           event_id: string
           guest_count: number
           party_name: string
-          payment_method: string
+          party_time: string
+          party_time_supplier: string
           selected_suppliers: Json
           status: string
-          total_value: number
         }[]
       }
       get_supplier_product_counts: {
@@ -1402,6 +1484,18 @@ export type Database = {
       }
       import_disposable_products_with_uuid: {
         Args: { delimiter?: string; file_path: string; has_header?: boolean }
+        Returns: undefined
+      }
+      increment_item_stock_for_event: {
+        Args: { event_uuid: string }
+        Returns: undefined
+      }
+      increment_item_stock_for_event_by_supplier: {
+        Args: { event_uuid: string; supplier_uuid: string }
+        Returns: undefined
+      }
+      increment_supplier_availability_for_event: {
+        Args: { event_uuid: string }
         Returns: undefined
       }
       is_admin: {
@@ -1431,6 +1525,10 @@ export type Database = {
       }
       update_delivery_supplier_date: {
         Args: { delivery_date: string; event_id: string; supplier_id: string }
+        Returns: undefined
+      }
+      update_supplier_status_and_manage_item_stock: {
+        Args: { event_uuid: string; new_status: string; supplier_uuid: string }
         Returns: undefined
       }
       validate_special_price_structure: {
