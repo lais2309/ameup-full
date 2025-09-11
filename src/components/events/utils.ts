@@ -41,6 +41,7 @@ export const getDemoEvents = (): Event[] => {
       address_state: "SP",
       address_number: "123",
       address_complement: null,
+      address_locality: "Vila das Flores",
       address_code: "01234-567",
       total_value: 2500.00,
       payment_method: "pix",
@@ -63,6 +64,10 @@ export const getDemoEvents = (): Event[] => {
       party_time: "15:00",
       party_time_supplier: "14:00",
       delivery_supplier: [],
+      orders: null,
+      order_payment: null,
+      stock_reserved: false,
+      item_stock_reserved: false,
       suppliers: [
         {
           id: "fornecedor-001",
@@ -85,6 +90,7 @@ export const getDemoEvents = (): Event[] => {
       address_state: "SP",
       address_number: "Km 15",
       address_complement: null,
+      address_locality: "Chácara Bela Vista",
       address_code: "01234-567",
       total_value: 8500.00,
       payment_method: "cartao_credito",
@@ -107,6 +113,10 @@ export const getDemoEvents = (): Event[] => {
       party_time: "18:00",
       party_time_supplier: "16:00",
       delivery_supplier: [],
+      orders: null,
+      order_payment: null,
+      stock_reserved: false,
+      item_stock_reserved: false,
       suppliers: [
         {
           id: "fornecedor-002",
@@ -129,6 +139,7 @@ export const getDemoEvents = (): Event[] => {
       address_state: "SP",
       address_number: "456",
       address_complement: null,
+      address_locality: "Clube dos Empresários",
       address_code: "01234-567",
       total_value: 4200.00,
       payment_method: "transferencia",
@@ -151,6 +162,10 @@ export const getDemoEvents = (): Event[] => {
       party_time: "19:30",
       party_time_supplier: null,
       delivery_supplier: [],
+      orders: null,
+      order_payment: null,
+      stock_reserved: false,
+      item_stock_reserved: false,
       suppliers: [
         {
           id: "fornecedor-003",
@@ -173,6 +188,7 @@ export const getDemoEvents = (): Event[] => {
       address_state: "SP",
       address_number: "S/N",
       address_complement: "Distrito Industrial",
+      address_locality: "Distrito Industrial",
       address_code: "01234-567",
       total_value: 6800.00,
       payment_method: "pix",
@@ -195,6 +211,10 @@ export const getDemoEvents = (): Event[] => {
       party_time: "17:00",
       party_time_supplier: "16:30",
       delivery_supplier: [],
+      orders: null,
+      order_payment: null,
+      stock_reserved: false,
+      item_stock_reserved: false,
       suppliers: [
         {
           id: "fornecedor-004",
@@ -217,6 +237,7 @@ export const getDemoEvents = (): Event[] => {
       address_state: "SP",
       address_number: "789",
       address_complement: null,
+      address_locality: "Rua dos Jardins",
       address_code: "01234-567",
       total_value: 1500.00,
       payment_method: "cartao_debito",
@@ -239,6 +260,10 @@ export const getDemoEvents = (): Event[] => {
       party_time: "14:00",
       party_time_supplier: null,
       delivery_supplier: [],
+      orders: null,
+      order_payment: null,
+      stock_reserved: false,
+      item_stock_reserved: false,
       suppliers: [
         {
           id: "fornecedor-005",
@@ -261,6 +286,7 @@ export const getDemoEvents = (): Event[] => {
       address_state: "SP",
       address_number: "S/N",
       address_complement: "Sala de Convenções",
+      address_locality: "Hotel Executivo",
       address_code: "01234-567",
       total_value: 5500.00,
       payment_method: "transferencia",
@@ -283,6 +309,10 @@ export const getDemoEvents = (): Event[] => {
       party_time: "20:00",
       party_time_supplier: "19:00",
       delivery_supplier: [],
+      orders: null,
+      order_payment: null,
+      stock_reserved: false,
+      item_stock_reserved: false,
       suppliers: [
         {
           id: "fornecedor-006",
@@ -311,6 +341,7 @@ export const getDemoEvent = (): Event => {
     address_state: "",
     address_number: "",
     address_complement: null,
+    address_locality: "",
     address_code: "",
     total_value: 0,
     payment_method: "pix",
@@ -333,6 +364,10 @@ export const getDemoEvent = (): Event => {
     party_time: null,
     party_time_supplier: null,
     delivery_supplier: [],
+    orders: null,
+    order_payment: null,
+    stock_reserved: false,
+    item_stock_reserved: false,
     suppliers: []
   };
 };
