@@ -1451,6 +1451,19 @@ export type Database = {
         Args: { supplier_uuid: string }
         Returns: string
       }
+      get_supplier_change_alerts: {
+        Args: { supplier_user_id: string }
+        Returns: {
+          after_value: string
+          before_value: string
+          change_type: string
+          client_name: string
+          created_at: string
+          event_code: string
+          event_id: string
+          order_number: string
+        }[]
+      }
       get_supplier_events_with_metrics: {
         Args: { supplier_name?: string; supplier_uuid: string }
         Returns: {

@@ -12,8 +12,11 @@ import { formatCurrency } from "@/components/event-simulator/utils/formatters";
 import { toast } from "sonner";
 import { useMessageNotifications } from "@/hooks/useMessageNotifications";
 import { useConversations } from "@/hooks/useConversations";
+import { useSupplierAlerts } from "@/hooks/useSupplierAlerts";
 import AnimatedMessageBadge from "@/components/ui/animated-message-badge";
 import StatusBadge from "./StatusBadge";
+import { format } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 
 interface SupplierMetrics {
   totalPedidos: number;
@@ -52,6 +55,7 @@ export const WelcomeBanner = ({
   // Get real unread message data
   const { unreadCount, hasUnreadMessages } = useMessageNotifications(undefined, supplierId);
   const { conversations, loading: conversationsLoading } = useConversations(undefined, supplierId);
+  const { alerts, isLoading: alertsLoading } = useSupplierAlerts();
 
   // Filter conversations with unread messages for the supplier
   const unreadConversations = conversations.filter(conv => conv.supplier_unread_count > 0);
@@ -181,28 +185,6 @@ export const WelcomeBanner = ({
   };
 
   const { totalPedidos, receitaTotal, valorMedio, proximosEventos, pedidosRecentes } = metrics;
-
-  // Mock data for alerts - changes made by clients
-  const alerts = [
-    {
-      id: "alert-1",
-      orderId: "PED-001",
-      clientName: "Maria Silva",
-      type: "date_change",
-      message: "Solicitou adiamento do evento para 25/12/2024",
-      timestamp: "2024-01-15T10:30:00",
-      status: "pending"
-    },
-    {
-      id: "alert-2", 
-      orderId: "PED-003",
-      clientName: "João Santos",
-      type: "guest_increase",
-      message: "Aumentou número de convidados de 50 para 70",
-      timestamp: "2024-01-15T09:15:00",
-      status: "pending"
-    }
-  ];
 
   return (
     <div className="space-y-6">
@@ -402,49 +384,30 @@ export const WelcomeBanner = ({
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center gap-2 text-amber-800">
               <AlertTriangle className="h-5 w-5" />
-              Alertas - Em Desenvolvimento!
+              Alterações nos Eventos
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
-              {alerts.map((alert) => (
-                <div key={alert.id} className="bg-white rounded-lg p-4 border border-amber-200">
-                  <div className="flex justify-between items-start mb-2">
-                    <div>
-                      <p className="font-medium text-gray-900">{alert.clientName}</p>
-                      <p className="text-sm text-gray-600">Pedido: {alert.orderId}</p>
+              {alertsLoading ? (
+                <p className="text-amber-700 text-center py-4">Carregando alertas...</p>
+              ) : alerts.length > 0 ? (
+                alerts.map((alert) => (
+                  <div key={`${alert.event_id}-${alert.created_at}`} className="bg-white rounded-lg p-4 border border-amber-200">
+                    <div className="flex justify-between items-start mb-2">
+                      <div>
+                        <p className="font-medium text-gray-900">{alert.client_name}</p>
+                        <p className="text-sm text-gray-600">Pedido: {alert.event_code || alert.order_number}</p>
+                      </div>
+                      <span className="text-xs text-gray-500">
+                        {alert.created_at ? format(new Date(alert.created_at), 'dd/MM/yyyy HH:mm', { locale: ptBR }) : 'Data não disponível'}
+                      </span>
                     </div>
-                    <span className="text-xs text-gray-500">
-                      {new Date(alert.timestamp).toLocaleTimeString('pt-BR', { 
-                        hour: '2-digit', 
-                        minute: '2-digit' 
-                      })}
-                    </span>
+                    <p className="text-sm text-gray-700">{alert.message}</p>
                   </div>
-                  <p className="text-sm text-gray-700 mb-3">{alert.message}</p>
-                  <div className="flex gap-2">
-                    <Button
-                      size="sm"
-                      className="bg-green-600 hover:bg-green-700"
-                      onClick={() => handleAlertAction(alert.orderId, 'approve')}
-                    >
-                      <Check className="h-3 w-3 mr-1" />
-                      Aprovar
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="border-red-300 text-red-600 hover:bg-red-50"
-                      onClick={() => handleAlertAction(alert.orderId, 'reject')}
-                    >
-                      <X className="h-3 w-3 mr-1" />
-                      Rejeitar
-                    </Button>
-                  </div>
-                </div>
-              ))}
-              {alerts.length === 0 && (
-                <p className="text-amber-700 text-center py-4">Nenhum alerta pendente</p>
+                ))
+              ) : (
+                <p className="text-amber-700 text-center py-4">Nenhuma alteração recente</p>
               )}
             </div>
           </CardContent>
